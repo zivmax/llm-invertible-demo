@@ -1,0 +1,36 @@
+[project]
+name = "pre-demo"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+  "torch>=2.7.0",
+  "torchvision>=0.22.0",
+  "pytorch-triton-xpu>=3.3.0 ; sys_platform == 'win32' or sys_platform == 'linux'",
+  "tqdm>=4.67.1",
+  "torchinfo>=1.8.0",
+  "transformers>=4.57.2",
+  "accelerate>=1.12.0",
+  "hf-xet>=1.2.0",
+  "pandas>=2.2.3",
+  "fastapi>=0.115.5",
+  "uvicorn>=0.32.0",
+  "requests>=2.32.3",
+]
+
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-xpu", marker = "sys_platform == 'win32' or sys_platform == 'linux'" },
+]
+torchvision = [
+  { index = "pytorch-xpu", marker = "sys_platform == 'win32' or sys_platform == 'linux'" },
+]
+pytorch-triton-xpu = [
+  { index = "pytorch-xpu", marker = "sys_platform == 'win32' or sys_platform == 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-xpu"
+url = "https://download.pytorch.org/whl/xpu"
+explicit = true
